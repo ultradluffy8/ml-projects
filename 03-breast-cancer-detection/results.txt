@@ -1,0 +1,28 @@
+Shape: (569, 30)
+Missing values: 0
+Malignant: 212  Benign: 357
+
+LogReg best params: {'clf__C': 1}  CV score: 0.977
+RF best params: {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 300}  CV score: 0.955
+
+Test results:
+              model  ROC AUC  malignant recall  accuracy
+Logistic Regression    0.995             0.976     0.982
+      Random Forest    0.994             0.929     0.947
+
+Chosen model: Logistic Regression
+              precision    recall  f1-score   support
+
+   malignant       0.98      0.98      0.98        42
+      benign       0.99      0.99      0.99        72
+
+    accuracy                           0.98       114
+   macro avg       0.98      0.98      0.98       114
+weighted avg       0.98      0.98      0.98       114
+
+
+Threshold on P(benign) vs malignant recall / benign flagged as malignant:
+  threshold 0.5: malignant recall = 0.976, false alarms = 1
+  threshold 0.6: malignant recall = 0.976, false alarms = 4
+  threshold 0.7: malignant recall = 0.976, false alarms = 5
+  threshold 0.8: malignant recall = 0.976, false alarms = 6

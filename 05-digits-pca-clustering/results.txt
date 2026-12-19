@@ -1,0 +1,9 @@
+Shape: (1797, 64) (8x8 images flattened to 64 pixels)
+Logistic Regression    test accuracy = 0.978
+KNN (k=3)              test accuracy = 0.984
+SVM (RBF)              test accuracy = 0.980
+
+Components needed to keep 90% of variance: 31 (out of 64)
+SVM on 31 PCA components: test accuracy = 0.978
+
+KMeans (k=10) adjusted rand index vs real digits: 0.534

@@ -1,0 +1,35 @@
+Shape: (178, 13)
+Missing values: 0
+Class counts:
+target
+0    59
+1    71
+2    48
+Name: count, dtype: int64
+
+5-fold CV accuracy (training set)
+KNN (no scaling)               mean = 0.711  std = 0.059
+KNN (scaled)                   mean = 0.965  std = 0.038
+Logistic Regression (scaled)   mean = 0.993  std = 0.014
+Random Forest                  mean = 0.986  std = 0.028
+
+Best model by CV: Logistic Regression (scaled)
+Test accuracy: 0.972
+              precision    recall  f1-score   support
+
+     class_0       1.00      1.00      1.00        12
+     class_1       0.93      1.00      0.97        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.97        36
+   macro avg       0.98      0.97      0.97        36
+weighted avg       0.97      0.97      0.97        36
+
+
+Top 5 features (random forest):
+color_intensity    0.188
+flavanoids         0.160
+proline            0.147
+alcohol            0.118
+hue                0.102
+dtype: float64

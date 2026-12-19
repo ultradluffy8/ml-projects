@@ -1,0 +1,44 @@
+Shape: (5000, 8)
+Missing values: 0
+Churn rate: 0.306
+
+Churn rate by contract:
+contract
+Month-to-month    0.431
+One year          0.191
+Two year          0.091
+Name: churn, dtype: float64
+
+Test results (churn = positive class):
+              model  ROC AUC  precision  recall
+Logistic Regression    0.837      0.550   0.771
+      Random Forest    0.821      0.576   0.732
+
+Logistic regression coefficients (positive = more churn):
+cat__contract_Two year              -2.23
+cat__contract_One year              -1.32
+num__tenure_months                  -0.88
+cat__internet_service_No internet   -0.37
+num__monthly_charges                -0.04
+num__support_calls                   0.42
+cat__payment_method_Manual           0.53
+cat__internet_service_Fiber          0.98
+dtype: float64
+
+Threshold trade-off (logistic regression):
+  threshold 0.3: precision = 0.449, recall = 0.941, customers flagged = 641
+  threshold 0.4: precision = 0.503, recall = 0.856, customers flagged = 521
+  threshold 0.5: precision = 0.550, recall = 0.771, customers flagged = 429
+  threshold 0.6: precision = 0.642, recall = 0.650, customers flagged = 310
+  threshold 0.7: precision = 0.695, recall = 0.507, customers flagged = 223
+
+Full report (logistic regression, threshold 0.5):
+              precision    recall  f1-score   support
+
+      stayed       0.88      0.72      0.79       694
+     churned       0.55      0.77      0.64       306
+
+    accuracy                           0.74      1000
+   macro avg       0.71      0.75      0.72      1000
+weighted avg       0.78      0.74      0.75      1000
+

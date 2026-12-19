@@ -1,0 +1,40 @@
+Shape: (442, 10)
+Missing values: 0
+Target mean/std: 152.1 77.1
+
+Correlation of each feature with the target:
+s3    -0.395
+sex    0.043
+s2     0.174
+age    0.188
+s1     0.212
+s6     0.382
+s4     0.430
+bp     0.441
+s5     0.566
+bmi    0.586
+dtype: float64
+
+Test set results:
+                  model  RMSE     R2
+Baseline (predict mean) 73.22 -0.012
+      Linear Regression 53.85  0.453
+       Ridge (CV alpha) 53.76  0.455
+       Lasso (CV alpha) 52.92  0.471
+          Random Forest 53.00  0.470
+
+Coefficients:
+     linear  ridge  lasso
+age    37.9   39.4    0.0
+sex  -242.0 -240.1 -168.2
+bmi   542.4  545.6  554.1
+bp    347.7  345.1  311.6
+s1   -931.5 -663.2 -101.9
+s2    518.1  309.3   -0.0
+s3    163.4   43.3 -235.1
+s4    275.3  237.5    0.0
+s5    736.2  632.4  460.6
+s6     48.7   51.7   36.9
+Features dropped by lasso: ['age', 's2', 's4']
+
+Best model by RMSE: Lasso (CV alpha)
